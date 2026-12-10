@@ -51,11 +51,11 @@ description per page; fixed typos, 12 broken service images, the privacy-policy 
 ## Open content questions (need Fred — facts, not code)
 
 Resolved: the phone number is **+1 (425) 835-2197** (Fred, 2026-12-09). The old `tel:` target
-(425) 245-7070 and the policy placeholder were replaced.
+(425) 245-7070 and the policy placeholder were replaced. Address is **30 N Gould St** (was
+shown as "0 N Gould St"; fixed same day).
 
 
 - Instagram/Twitter/LinkedIn icons link to `#` on 8 pages — need real profile URLs or removal.
-- Contact address "0 N Gould St STE N, Sheridan, WY" looks truncated.
 - Eight ACT pages are linked from nowhere: achievements, career, employees, infra, management
   (duplicate of mission), mission, our-process, our-team. They make business claims (BBB
   authorization, staff counts, support processes) and `our-team`/`employees` list template names
