@@ -68,3 +68,9 @@ shown as "0 N Gould St"; fixed same day). Suite "STE N" unverified.
 Subscription cancelled 2026-12-09; the plan stays active until **2027-05-20**, then ends. Nothing
 depends on it (DNS points to GitHub). The only copy of the old files after that date is the
 local backup in `../hostinger-backups/` (not in git).
+
+## Collaborators
+
+- **JCRockDev** (write access, invited 2026-12-09) — Fred's friend, a developer Fred fully trusts.
+  Adds pages for his Google Play app verifications. Pushes straight to `main` by design; don't add
+  branch protection or PR requirements unless Fred asks. How-to for new pages: `README.md`.
