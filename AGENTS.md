@@ -40,3 +40,22 @@ The source backup is **not** in this repo: it lives at `../hostinger-backups/act
 - **Email is Google Workspace** (the `aspmx.l.google.com` MX records). Never touch MX/TXT when changing web records.
 - `uk` → `A 185.132.36.178` is a Fasthosts (UK) cloud server that served nothing over HTTP on 2026-12-09.
   Possibly something a friend set up on Fred's IONOS VPS; left in place on purpose — ask before removing.
+
+## Cleanup done 2026-12-09 (one commit each — see `git log`)
+
+Removed 38 template pages and 137 unused images; rebuilt `our-services.html` (real overview of the
+15 services) and `404.html` (real header/footer, `<base href="/">`); unique `<title>` + meta
+description per page; fixed typos, 12 broken service images, the privacy-policy website link; the
+"Our Services" menu heading now links to the overview.
+
+## Open content questions (need Fred — facts, not code)
+
+- **Two phone numbers.** Header `tel:` links dial **+1 (425) 245-7070**, but the number shown in
+  the footer/contact page is **+1 (425) 835-2197**. Privacy policy still has the placeholder
+  `+ (567) 1234-567-8901`.
+- Instagram/Twitter/LinkedIn icons link to `#` on 8 pages — need real profile URLs or removal.
+- Contact address "0 N Gould St STE N, Sheridan, WY" looks truncated.
+- Eight ACT pages are linked from nowhere: achievements, career, employees, infra, management
+  (duplicate of mission), mission, our-process, our-team. They make business claims (BBB
+  authorization, staff counts, support processes) and `our-team`/`employees` list template names
+  ("Leia Organa… Fashion designer"). Decide: link, update, or delete.
