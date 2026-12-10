@@ -70,6 +70,8 @@ for p in pages:
         fh.write(html)
     print("page", p[:-4] + ".html")
 
+# 404.html was hand-rebuilt 2026-12-09 from about-us.html (template 404 had the demo menu).
+# Rebuilding from the live site would bring the template version back; restore docs/404.html from git instead.
 # 404.html: redirect old *.php addresses to the .html pages
 snip = open(os.path.join(os.path.dirname(__file__), "php_redirect_snippet.html")).read()
 p404 = os.path.join(OUT, "404.html")
