@@ -53,6 +53,8 @@ for p in pages:
         failed.append((p, e)); continue
     html = link_re.sub(fix, html)
     html = ajax_re.sub(fix, html)
+    # drop a leftover GoDaddy analytics script with a broken relative path (404s everywhere)
+    html = re.sub(r'<script[^>]*wsimg[^>]*>\s*</script>\s*', "", html)
     with open(os.path.join(OUT, p[:-4] + ".html"), "w", encoding="utf-8") as fh:
         fh.write(html)
     print("page", p[:-4] + ".html")
