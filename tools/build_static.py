@@ -24,7 +24,8 @@ LIVE = "https://actindustriesinc.com/"
 ASSET_DIRS = ["css", "js", "images", "fonts", "rev"]
 # Qodify template demo pages, never linked from the real site; removed 2026-12-09
 TEMPLATE_DEMOS = {"1-column-blog.php", "2-column-slider.php", "2-column.php", "3-column-blog.php", "3-column-slider-wide.php", "3-column-slider.php", "3-column-wide.php", "3-column.php", "4-column-slider-wide.php", "4-column-slider.php", "4-column-wide.php", "4-column.php", "default.php", "faq.php", "home-modern.php", "index-2.php", "index-3.php", "index-4.php", "index-5.php", "it-agency.php", "left-sidebar.php", "masonry-wide.php", "masonry.php", "product-design.php", "product-inovation.php", "qa-testing.php", "right-sidebar.php", "software-solution.php", "standard-wide.php", "standard.php", "team-signal.php", "tech-solutions.php"}
-SKIP_PAGES = TEMPLATE_DEMOS | {"send-mail.php", "send-mail_smtp.php", "test-mail.php",
+SKIP_PAGES = TEMPLATE_DEMOS | {"pricing-plan.php", "web-development.php", "app-development.php", "mobile-development.php", "team-single.php", "yourself-everyone-else-is-already-marketing-taken.php",
+              "send-mail.php", "send-mail_smtp.php", "test-mail.php",
               "subscribe.php", "unsubscribe.php"}  # mail handlers, and orphan pages removed 2026-12-09
 
 os.makedirs(OUT, exist_ok=True)
