@@ -50,9 +50,10 @@ description per page; fixed typos, 12 broken service images, the privacy-policy 
 
 ## Open content questions (need Fred — facts, not code)
 
-- **Two phone numbers.** Header `tel:` links dial **+1 (425) 245-7070**, but the number shown in
-  the footer/contact page is **+1 (425) 835-2197**. Privacy policy still has the placeholder
-  `+ (567) 1234-567-8901`.
+Resolved: the phone number is **+1 (425) 835-2197** (Fred, 2026-12-09). The old `tel:` target
+(425) 245-7070 and the policy placeholder were replaced.
+
+
 - Instagram/Twitter/LinkedIn icons link to `#` on 8 pages — need real profile URLs or removal.
 - Contact address "0 N Gould St STE N, Sheridan, WY" looks truncated.
 - Eight ACT pages are linked from nowhere: achievements, career, employees, infra, management
