@@ -52,7 +52,9 @@ description per page; fixed typos, 12 broken service images, the privacy-policy 
 
 Resolved: the phone number is **+1 (425) 835-2197** (Fred, 2026-12-09). The old `tel:` target
 (425) 245-7070 and the policy placeholder were replaced. Address is **30 N Gould St** (was
-shown as "0 N Gould St"; fixed same day).
+shown as "0 N Gould St"; fixed same day). Suite "STE N" unverified.
+- **Addresses:** the site shows Sheridan, WY and Las Vegas, NV (the Las Vegas one matches the
+  2025 W-9). **Never use the Seattle address** from the 2023 EIN notice in the parent folder (Fred).
 
 
 - Instagram/Twitter/LinkedIn icons link to `#` on 8 pages — need real profile URLs or removal.
