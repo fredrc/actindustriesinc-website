@@ -28,3 +28,11 @@ The source backup is **not** in this repo: it lives at `../hostinger-backups/act
 These were already broken on Hostinger (the server silently showed the homepage instead):
 `ai-services.php`, `ilogodesign.php`, `team.php`, `2-column-blog.php`, `bpo.php`, and some images
 under `images/service-single/` and `rev/assets/index-{2,3,4,5}/`. On Pages they 404.
+
+## Domain and DNS (switched 2026-12-09)
+
+- Domain registered at **GoDaddy**; DNS is GoDaddy's (`ns13/ns14.domaincontrol.com`). Hostinger only hosted the files.
+- `@` → GitHub Pages `A` 185.199.108–111.153; `www` → `CNAME fredrc.github.io`; `docs/CNAME` holds the domain.
+- **Email is Google Workspace** (the `aspmx.l.google.com` MX records). Never touch MX/TXT when changing web records.
+- `uk` → `A 185.132.36.178` is a Fasthosts (UK) cloud server that served nothing over HTTP on 2026-12-09.
+  Possibly something a friend set up on Fred's IONOS VPS; left in place on purpose — ask before removing.
