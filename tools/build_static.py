@@ -37,7 +37,7 @@ for f in os.listdir(SRC):
         shutil.copy2(os.path.join(SRC, f), OUT)
 
 # links the live site had to pages that never existed (Hostinger silently showed the homepage)
-DEAD = {"ai-services": "artificial-intelligence", "ilogodesign": "logo-design", "bpo": "bpo-services", "2-column-blog": "3-column-blog"}
+DEAD = {"ai-services": "artificial-intelligence", "ilogodesign": "logo-design", "bpo": "bpo-services", "2-column-blog": "3-column-blog", "team": "our-team"}
 names = {p[:-4] for p in pages} | {f[:-5] for f in os.listdir(OUT) if f.endswith(".html")}
 link_re = re.compile(r'''((?:href|action)\s*=\s*["'])(?:https?://(?:www\.)?actindustriesinc\.com/)?([\w.-]+)\.php''', re.I)
 ajax_re = re.compile(r'''(url\s*:\s*["'])([\w.-]+)\.php''')
