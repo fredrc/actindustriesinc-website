@@ -23,11 +23,15 @@ The source backup is **not** in this repo: it lives at `../hostinger-backups/act
   AJAX call to it; neither works on Pages. A form service (e.g. Formspree) is needed if a form
   is wanted.
 
-## Known broken links carried over from the live site
+## Old links and .php addresses
 
-These were already broken on Hostinger (the server silently showed the homepage instead):
-`ai-services.php`, `ilogodesign.php`, `team.php`, `2-column-blog.php`, `bpo.php`, and some images
-under `images/service-single/` and `rev/assets/index-{2,3,4,5}/`. On Pages they 404.
+- The live site linked to pages that never existed (Hostinger silently showed the homepage). Those
+  links now point at real pages: `ai-services`→`artificial-intelligence`, `ilogodesign`→`logo-design`,
+  `bpo`→`bpo-services`, `2-column-blog`→`3-column-blog` (`DEAD` in `tools/build_static.py`).
+- Old `*.php` addresses (bookmarks, Google) hit GitHub's 404 page, which runs
+  `tools/php_redirect_snippet.html` and redirects to the `.html` page. Keep that script in `docs/404.html`.
+- Still missing, also missing on Hostinger: some images under `images/service-single/` and
+  `rev/assets/index-{2,3,4,5}/`.
 
 ## Domain and DNS (switched 2026-12-09)
 

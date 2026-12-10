@@ -36,11 +36,15 @@ for f in os.listdir(SRC):
     if f.endswith((".html", ".png", ".ico", ".txt", ".xml")) and os.path.isfile(os.path.join(SRC, f)):
         shutil.copy2(os.path.join(SRC, f), OUT)
 
+# links the live site had to pages that never existed (Hostinger silently showed the homepage)
+DEAD = {"ai-services": "artificial-intelligence", "ilogodesign": "logo-design", "bpo": "bpo-services", "2-column-blog": "3-column-blog"}
 names = {p[:-4] for p in pages} | {f[:-5] for f in os.listdir(OUT) if f.endswith(".html")}
 link_re = re.compile(r'''((?:href|action)\s*=\s*["'])(?:https?://(?:www\.)?actindustriesinc\.com/)?([\w.-]+)\.php''', re.I)
 ajax_re = re.compile(r'''(url\s*:\s*["'])([\w.-]+)\.php''')
 
 def fix(m):
+    if m.group(2) in DEAD:
+        return m.group(1) + DEAD[m.group(2)] + ".html"
     return m.group(1) + (m.group(2) + ".html" if m.group(2) in names else m.group(2) + ".php")
 
 failed = []
@@ -58,6 +62,13 @@ for p in pages:
     with open(os.path.join(OUT, p[:-4] + ".html"), "w", encoding="utf-8") as fh:
         fh.write(html)
     print("page", p[:-4] + ".html")
+
+# 404.html: redirect old *.php addresses to the .html pages
+snip = open(os.path.join(os.path.dirname(__file__), "php_redirect_snippet.html")).read()
+p404 = os.path.join(OUT, "404.html")
+s = open(p404, encoding="utf-8").read()
+i = s.lower().index("<head>") + len("<head>")
+open(p404, "w", encoding="utf-8").write(s[:i] + "\n" + snip + s[i:])
 
 open(os.path.join(OUT, ".nojekyll"), "w").close()
 print(f"\n{len(pages) - len(failed)} pages built, {len(failed)} failed")

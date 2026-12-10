@@ -3,6 +3,17 @@
 
 <!-- Mirrored from peacefulqode.co.in/themes/qodify/html/404.php by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 05 Jun 2025 08:40:51 GMT -->
 <head>
+<script>
+/* Old Hostinger addresses ended in .php (bookmarks, search results). Send them to the .html page. */
+(function () {
+  var p = location.pathname, m = p.match(/^(.*\/)([^\/]+)\.php$/);
+  if (!m) return;
+  var dead = {"ai-services": "artificial-intelligence", "ilogodesign": "logo-design", "bpo": "bpo-services", "2-column-blog": "3-column-blog", "team": "our-team"};
+  var name = dead[m[2]] || m[2];
+  location.replace(m[1] + (name === "index" ? "" : name + ".html") + location.search + location.hash);
+})();
+</script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Qodify - IT Solutions And Services HTML Template</title>
@@ -255,7 +266,7 @@
                                                             <a href="1-column-blog.html">1 Column Blog</a>
                                                         </li>
                                                         <li class="menu-item">
-                                                            <a href="2-column-blog.php">2 Column Blog</a>
+                                                            <a href="3-column-blog.html">2 Column Blog</a>
                                                         </li>
                                                         <li class="menu-item">
                                                             <a href="3-column-blog.html">3 Column Blog</a>
