@@ -10,6 +10,10 @@ cannot run PHP, so `tools/build_static.py` took the static assets (css, js, imag
 from the Hostinger backup and saved each page *as rendered by the live server* as `<name>.html`,
 rewriting `.php` links to `.html`.
 
+**`tools/build_static.py` is historical — never run it again.** `docs/` has been hand-edited since
+(see "Cleanup done"), and the script fetches from `actindustriesinc.com`, which now serves *this*
+repo, not the PHP site. Re-running would silently overwrite every fix. `docs/` is the source now.
+
 The source backup is **not** in this repo: it lives at `../hostinger-backups/actindustriesinc.com.zip`
 (local only). It contains a Gmail SMTP app password in `send-mail.php` and must never be committed.
 
@@ -17,7 +21,7 @@ The source backup is **not** in this repo: it lives at `../hostinger-backups/act
 
 - **Do not crawl the old site.** Its `.htaccess` (WordPress-style) answers every unknown path with
   `index.php` and status 200, so a crawler follows broken relative links forever.
-- **Shared header/nav/footer are now copied into all ~70 pages.** A nav or footer change means
+- **Shared header/nav/footer are copied into all 31 pages.** A nav or footer change means
   editing every `docs/*.html` (search-and-replace), not one include.
 - **No forms, no server-side mail.** The old `subscribe`/`unsubscribe` pages (linked from nowhere) and
   the dead `send-mail.php` script on `contact-us` were removed 2026-12-09. A new form would need a
@@ -30,8 +34,6 @@ The source backup is **not** in this repo: it lives at `../hostinger-backups/act
   `bpo`→`bpo-services`, `2-column-blog`→`3-column-blog` (`DEAD` in `tools/build_static.py`).
 - Old `*.php` addresses (bookmarks, Google) hit GitHub's 404 page, which runs
   `tools/php_redirect_snippet.html` and redirects to the `.html` page. Keep that script in `docs/404.html`.
-- Still missing, also missing on Hostinger: some images under `images/service-single/` and
-  `rev/assets/index-{2,3,4,5}/`.
 
 ## Domain and DNS (switched 2026-12-09)
 
@@ -48,20 +50,24 @@ Removed 38 template pages and 137 unused images; rebuilt `our-services.html` (re
 description per page; fixed typos, 12 broken service images, the privacy-policy website link; the
 "Our Services" menu heading now links to the overview.
 
-## Open content questions (need Fred — facts, not code)
+## Settled facts (Fred, 2026-12-09)
 
-Resolved: the phone number is **+1 (425) 835-2197** (Fred, 2026-12-09). The old `tel:` target
-(425) 245-7070 and the policy placeholder were replaced. Address is **30 N Gould St** (was
-shown as "0 N Gould St"; fixed same day). Suite "STE N" unverified.
-- **Addresses:** the site shows Sheridan, WY and Las Vegas, NV (the Las Vegas one matches the
-  2025 W-9). **Never use the Seattle address** from the 2023 EIN notice in the parent folder (Fred).
+- Phone: **+1 (425) 835-2197** everywhere (the old `tel:` target (425) 245-7070 was wrong).
+- Addresses shown: **30 N Gould St STE N, Sheridan, WY 82801** (registered agent; the site used to
+  say "0 N Gould St") and **3172 N Rainbow Blvd #5201, Las Vegas, NV 89108** (matches the 2025 W-9).
+  **Never use the Seattle address** from the 2023 EIN notice in the parent folder.
 
+## Open items (Fred, when he's ready to verify documents)
 
+- Suite "STE N" on the Sheridan address is unverified — check the registered agent's paperwork.
 - Instagram/Twitter/LinkedIn icons link to `#` on 8 pages — need real profile URLs or removal.
 - Eight ACT pages are linked from nowhere: achievements, career, employees, infra, management
   (duplicate of mission), mission, our-process, our-team. They make business claims (BBB
   authorization, staff counts, support processes) and `our-team`/`employees` list template names
   ("Leia Organa… Fashion designer"). Decide: link, update, or delete.
+- Revoke the Gmail app password for info@actindustriesinc.com that the old `send-mail.php` used
+  (Google Account → Security → 2-Step Verification → App passwords). `send-mail_smtp.php` only
+  had the placeholder `your_app_password` — not a real credential.
 
 ## Hostinger
 
