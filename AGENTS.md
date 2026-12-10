@@ -19,9 +19,9 @@ The source backup is **not** in this repo: it lives at `../hostinger-backups/act
   `index.php` and status 200, so a crawler follows broken relative links forever.
 - **Shared header/nav/footer are now copied into all ~70 pages.** A nav or footer change means
   editing every `docs/*.html` (search-and-replace), not one include.
-- **No server-side mail.** `subscribe.html` posts to `send-mail.php` and `contact-us.html` has an
-  AJAX call to it; neither works on Pages. A form service (e.g. Formspree) is needed if a form
-  is wanted.
+- **No forms, no server-side mail.** The old `subscribe`/`unsubscribe` pages (linked from nowhere) and
+  the dead `send-mail.php` script on `contact-us` were removed 2026-12-09. A new form would need a
+  form service (e.g. Formspree); Pages cannot send mail.
 
 ## Old links and .php addresses
 

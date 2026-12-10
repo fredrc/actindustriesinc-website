@@ -22,7 +22,8 @@ SRC = sys.argv[1]
 OUT = sys.argv[2] if len(sys.argv) > 2 else "docs"
 LIVE = "https://actindustriesinc.com/"
 ASSET_DIRS = ["css", "js", "images", "fonts", "rev"]
-SKIP_PAGES = {"send-mail.php", "send-mail_smtp.php", "test-mail.php"}
+SKIP_PAGES = {"send-mail.php", "send-mail_smtp.php", "test-mail.php",
+              "subscribe.php", "unsubscribe.php"}  # mail handlers, and orphan pages removed 2026-12-09
 
 os.makedirs(OUT, exist_ok=True)
 for d in ASSET_DIRS:
@@ -57,6 +58,9 @@ for p in pages:
         failed.append((p, e)); continue
     html = link_re.sub(fix, html)
     html = ajax_re.sub(fix, html)
+    # contact-us: drop the dead mail script (no form on the page; its PHP handler cannot run on Pages)
+    html = re.sub(r'\n?\s*<script src="https://code\.jquery\.com/jquery-3\.6\.0\.min\.js"></script>\s*<!-- Toastr JS -->\s*<script src="[^"]*toastr\.min\.js"></script>\s*<script>\s*function save_category\(\).*?</script>', "", html, flags=re.S)
+    html = re.sub(r'<link rel="stylesheet" href="[^"]*toastr\.min\.css">\n?', "", html)
     # drop a leftover GoDaddy analytics script with a broken relative path (404s everywhere)
     html = re.sub(r'<script[^>]*wsimg[^>]*>\s*</script>\s*', "", html)
     with open(os.path.join(OUT, p[:-4] + ".html"), "w", encoding="utf-8") as fh:
