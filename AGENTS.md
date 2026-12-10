@@ -60,3 +60,9 @@ Resolved: the phone number is **+1 (425) 835-2197** (Fred, 2026-12-09). The old 
   (duplicate of mission), mission, our-process, our-team. They make business claims (BBB
   authorization, staff counts, support processes) and `our-team`/`employees` list template names
   ("Leia Organa… Fashion designer"). Decide: link, update, or delete.
+
+## Hostinger
+
+Subscription cancelled 2026-12-09; the plan stays active until **2027-05-20**, then ends. Nothing
+depends on it (DNS points to GitHub). The only copy of the old files after that date is the
+local backup in `../hostinger-backups/` (not in git).
