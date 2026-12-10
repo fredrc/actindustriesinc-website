@@ -18,6 +18,12 @@ Usage: python3 -I tools/build_static.py <extracted public_html> [OUT_DIR=docs]
 """
 import os, re, shutil, sys, urllib.request
 
+# HISTORICAL. docs/ has been hand-edited since 2026-12-09 and the domain now serves this repo,
+# not the PHP site, so a re-run would overwrite every fix with a copy of itself. See AGENTS.md.
+if "--i-understand-this-overwrites-docs" not in sys.argv:
+    sys.exit("build_static.py is historical; do not run it. docs/ is the source now (see AGENTS.md).")
+sys.argv = [a for a in sys.argv if a != "--i-understand-this-overwrites-docs"]
+
 SRC = sys.argv[1]
 OUT = sys.argv[2] if len(sys.argv) > 2 else "docs"
 LIVE = "https://actindustriesinc.com/"
